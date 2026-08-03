@@ -1,0 +1,34 @@
+﻿@model Event
+
+@{
+    ViewData["Title"] = "Confirmation";
+    var attendees = ViewBag.Attendees as IEnumerable<Attendee>;
+}
+
+<h1>Thank You for Registering!</h1>
+<hr />
+
+<partial name="_EventDetails" model="@Model"></partial>
+
+<p>
+    <strong>List of attendees:</strong>
+    <br />
+    <div>
+        @if (Model.Attendees != null && Model.Attendees.Any())
+        {
+            foreach (var a in Model.Attendees)
+            {
+                <div>@a.AttendeeName (@a.AttendeeEmail)</div>
+            }
+        }
+        else
+        {
+            <span>No attendees registered yet.</span>
+        }
+    </div>
+</p>
+
+<p>
+    <a asp-controller="Event" asp-action="Index" class="btn btn-primary">Return to Home Page</a>
+</p>
+

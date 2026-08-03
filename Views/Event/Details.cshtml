@@ -1,0 +1,21 @@
+﻿@model Event
+
+@{
+    ViewData["Title"] = "Event Details";
+    
+}
+
+
+<partial name="_EventDetails" model="@Model"></partial>
+
+<p>
+    @if (Model.EventMaxAttendees>Model.EventRegistrations)
+    {
+        <a asp-controller="Attendee" asp-action="Register"
+           asp-route-eventId="@Model.EventId"
+           class="btn btn-primary">Register</a>
+    }
+
+    <a asp-controller="Event" asp-action="Index"
+       class="btn btn-outline-primary">Return to Home Page</a>
+</p>
